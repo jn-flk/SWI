@@ -53,3 +53,13 @@ Chování ze specifikace, které žádný test neověřuje:
 | AC-03 — expirace na hranici uvolní alokace | `_expire_one`, `confirm_reservation` | `test_confirm_at_hold_deadline_expires_reservation` |
 | AC-04 — návrat ruší jen vlastní hold | `release_draft_reservations` | `test_returning_to_seat_selection_releases_own_active_hold`, `test_returning_to_seat_selection_keeps_other_users_hold` |
 | AC-05 — regrese lifecycle a souběhu | rezervační služby a constrainty | `reservation/tests.py`, `reservation/tests_concurrency.py`; [C09 evidence](evidence-and-evolution/C09-Implementation-CI-Release.md) |
+
+## C11 validation evidence
+
+| Materiál | Vazba na produkt | Stav |
+|---|---|---|
+| [C11 Validation Plan](evidence-and-evolution/C11-Validation-Plan.md) | Příprava a reálná proxy relace metod A-D pro OP-01 až OP-04 a UI/systémový stav rezervace | Reálná lokální relace 28. 11. 2026; neurčitost skutečných uživatelů je výslovně vyznačena |
+| REQ-01 / OP-01 | Pozorovaná úloha A1; akceptační scénář C1; pilot D | Lokální UI prošlo z `DRAFT` do `CONFIRMED`; readback a výsledky jsou v C11 dokumentu |
+| REQ-02 / OP-02 | Kontrola dostupnosti sedadla po zrušení C2 a D | Lokální ORM ověřil `False` před zrušením a `True` po uvolnění sedadla |
+| REQ-03 / OP-03 | Potvrzení během C1, B a D | Lokální UI potvrzení převedlo rezervaci do `CONFIRMED` |
+| REQ-05 / OP-04 | Zrušení přes existující `cancel_reservation` ve C2/D; C1 není zrušovací cesta UI | Doménová služba uspěla a uvolnila sedadlo; nalezeno, že veřejná HTTP/UI cesta chybí |
