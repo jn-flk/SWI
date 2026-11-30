@@ -61,6 +61,10 @@ aktuálního uživatele pro dané představení zruší a jejich sedadla se ihne
 uvolní. Držení ostatních uživatelů se nemění. Po uplynutí `hold_until`
 aktivní držení přejde do `EXPIRED`.
 
+→ **Superseded:** od C12 se odpočet zobrazuje na všech stránkách, dokud má
+uživatel aktivní `DRAFT`, a uživatel smí mít nejvýše jednu `DRAFT` (BR-09);
+viz [C12 resume draft change](C12-Resume-Draft-Change.md).
+
 ### BR-08 — Bulk approval lead time
 Hromadná rezervace musí být vytvořena s dostatečným předstihem před začátkem
 představení, aby zůstala lhůta pro manuální schválení. Konkrétní minimální

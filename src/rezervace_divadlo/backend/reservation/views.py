@@ -89,7 +89,8 @@ def seat_selection(request, pk):
     performance = _performance(pk)
     services.expire_reservations(performance_id=performance.pk)
     if request.method == "GET":
-        services.release_draft_reservations(request.user, performance.pk)
+        if services.release_draft_reservations(request.user, performance.pk):
+            messages.info(request, "Předchozí nepotvrzený výběr byl uvolněn.")
     availability = services.check_availability(performance.pk)
     form = SeatSelectionForm(
         request.POST if request.method == "POST" else None,
@@ -98,7 +99,8 @@ def seat_selection(request, pk):
     if form.is_bound and form.is_valid():
         try:
             reservation = services.create_reservation(
-                request.user, performance.pk, form.cleaned_data["seats"]
+                request.user, performance.pk, form.cleaned_data["seats"],
+                replace_draft=request.POST.get("replace_draft") == "1",
             )
         except ReservationError as error:
             form.add_error(None, str(error))
@@ -109,6 +111,8 @@ def seat_selection(request, pk):
         "performance": performance,
         "form": form,
         "rows": _seat_rows(performance, availability, set(request.POST.getlist("seats"))),
+        # BR-09: a draft that a new selection would replace (another performance or tab).
+        "other_draft": services.current_draft(request.user),
     })
 
 

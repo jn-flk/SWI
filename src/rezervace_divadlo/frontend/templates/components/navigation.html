@@ -1,7 +1,13 @@
 <nav class="nav">
-    {% if reservation and reservation.status == "DRAFT" %}
-      {% include "components/hold_countdown.html" %}
-    {% endif %}
+  {% if active_draft %}
+    <span class="hold-bar">
+      {% include "components/hold_countdown.html" with reservation=active_draft %}
+      {% if not on_draft_step %}
+        <a class="hold-bar__resume" href="{% url 'reservation_form' active_draft.pk %}"
+           title="{{ active_draft.performance.play.title }}, {{ active_draft.performance.start_at|date:'j. n. Y H:i' }}">Zpět k rezervaci</a>
+      {% endif %}
+    </span>
+  {% endif %}
   <a href="{% url 'play_list' %}">Představení</a>
   {% if user.is_authenticated %}
 

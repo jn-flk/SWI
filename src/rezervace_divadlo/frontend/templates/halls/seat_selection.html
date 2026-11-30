@@ -9,6 +9,14 @@
   <h1>{{ performance.play.title }}</h1>
   <p class="meta">{{ performance.start_at|date:"j. n. Y H:i" }} · {{ performance.hall.name }}</p>
 
+  {% if other_draft %}
+    <p class="message message--warning">
+      Máte rozpracovanou rezervaci na
+      <strong>{{ other_draft.performance.play.title }}, {{ other_draft.performance.start_at|date:"j. n. Y H:i" }}</strong>.
+      Pokračováním ji zrušíte.
+    </p>
+  {% endif %}
+
   <form method="post" class="form" id="seat-form">
     {% csrf_token %}
     {{ form.non_field_errors }}
@@ -35,7 +43,12 @@
       <li><span class="seat seat--unavailable"></span> nedostupné</li>
     </ul>
     <p>Vybráno: <strong id="selected-count">0</strong></p>
-    <button type="submit" class="button">Pokračovat</button>
+    {% if other_draft %}
+      <input type="hidden" name="replace_draft" value="1">
+      <button type="submit" class="button">Zrušit předchozí výběr a pokračovat</button>
+    {% else %}
+      <button type="submit" class="button">Pokračovat</button>
+    {% endif %}
   </form>
 {% endblock %}
 

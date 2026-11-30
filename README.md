@@ -12,8 +12,8 @@ diagramy jsou **živé**: vždy popisují aktuální kód. Specifikace a evidenc
 v `docs/` jsou snapshoty svého cvičení; tag nebo commit, ke kterému platí,
 je uveden v navigačním řádku každého z nich.
 
-**Testy:** 77/77 prochází — 53 v `reservation` (33 služby, 2 souběh,
-18 frontendové pohledy) a 24 v `notification`. Neotestované chování je v části
+**Testy:** 94/94 prochází — 70 v `reservation` (41 služby, 2 souběh,
+27 frontendové pohledy) a 24 v `notification`. Neotestované chování je v části
 „Gaps“ v [Traceability](docs/TRACEABILITY.md). **Otevřené:** finální commit
 návrhu [C11](docs/evidence-and-evolution/C11-Validation-Plan.md) zaznamenat před C12.
 
@@ -39,6 +39,9 @@ a operace v [Operations and requirements](docs/intent-and-change/C02-Operations-
   odeslání kontaktních údajů držení neprodlužují; rozhoduje serverový
   `hold_until`. Návrat na výběr sedadel zruší jen vlastní nedokončená držení
   pro dané představení.
+- Uživatel má nejvýše jednu aktivní `DRAFT` (BR-09). Nový výběr ji po
+  potvrzení zruší; prošlá `DRAFT` vyprší bez ptaní. Odpočet s tlačítkem
+  „Zpět k rezervaci“ je v navbaru na každé stránce, dokud `DRAFT` platí.
 - Nejvýše 10 sedadel lze potvrdit přímo. Více než 10 sedadel nebo celý sál
   vyžaduje schválení, i když má sál méně než 11 sedadel.
 - Hromadnou rezervaci lze vytvořit i odeslat ke schválení nejpozději 24 hodin

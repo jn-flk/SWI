@@ -22,7 +22,8 @@ package "reservation.models" {
 }
 
 class "reservation.services" as services <<module>> {
-  + create_reservation()
+  + create_reservation(replace_draft)
+  + current_draft()
   + check_availability()
   + confirm_reservation()
   + cancel_reservation()
@@ -33,6 +34,7 @@ class "reservation.services" as services <<module>> {
   - _requires_approval()
   - _check_lead_time()
   - _expire_one()
+  - _replace_previous_drafts()
   - _set_status()
 }
 

@@ -16,6 +16,7 @@ DRAFT --> CONFIRMED : confirm (OP-03)\n[hold platí, sedadla aktivní,\n do zač
 DRAFT --> PENDING_APPROVAL : confirm (OP-03)\n[hold platí, sedadla aktivní,\n > 10 sedadel nebo celý sál,\n do začátku ≥ 24 h]\n/ approval_deadline = now + 24 h,\n outbox approval_requested
 DRAFT --> DRAFT : validate hold (OP-01a)\n[hold platí]\n/ hold_until se nemění
 DRAFT --> CANCELLED : návrat na výběr sedadel\n[vlastní DRAFT]\n/ uvolnit sedadla
+DRAFT --> CANCELLED : nahrazení novým výběrem (BR-09)\n[vlastník potvrdil, hold platí]\n/ uvolnit sedadla
 DRAFT --> CANCELLED : cancel (OP-04)\n[now < start (BR-03)]\n/ uvolnit sedadla
 DRAFT --> EXPIRED : now ≥ hold_until\n/ uvolnit sedadla, outbox expired
 

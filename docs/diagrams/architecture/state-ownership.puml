@@ -15,6 +15,7 @@ DRAFT --> DRAFT : validovat držení\nvlastník: Správa rezervací\nžadatel: N
 PENDING_APPROVAL --> CONFIRMED : schválit\nvlastník: Schvalovací workflow\nžadatel: Schvalovatel (služba)
 PENDING_APPROVAL --> REJECTED : zamítnout\nvlastník: Schvalovací workflow\nžadatel: Schvalovatel (služba)
 DRAFT --> CANCELLED : návrat na výběr sedadel\nvlastník: Správa rezervací\nžadatel: Návštěvník (jen vlastní)
+DRAFT --> CANCELLED : nahrazení novým výběrem (BR-09)\nvlastník: Správa rezervací\nžadatel: Návštěvník (jen vlastní, po potvrzení)
 DRAFT --> CANCELLED : zrušit\nvlastník: Správa rezervací\nžadatel: vlastník (služba)
 PENDING_APPROVAL --> CANCELLED : zrušit\nvlastník: Správa rezervací\nžadatel: vlastník (služba)
 CONFIRMED --> CANCELLED : zrušit\nvlastník: Správa rezervací\nžadatel: vlastník (služba)

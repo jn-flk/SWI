@@ -17,8 +17,9 @@ alt sedadlo už není volné
   Form --> View : chyba formuláře
   View --> V : výběr znovu, služba se nevolá
 else výběr platný
-  View -> RS : create_reservation(user, performance, seats)
+  View -> RS : create_reservation(user, performance, seats,\nreplace_draft)
   RS -> DB : _atomic_operation: BEGIN IMMEDIATE (zápisový zámek)
+  RS -> DB : zamknout nové představení a představení\nstarých DRAFT uživatele (vzestupně podle pk)
   RS -> RS : ověřit aktéra, představení, now, sedadla
   RS -> RS : cutoff 15 min; > 10 sedadel nebo celý sál -> 24 h
   note right of RS
@@ -31,6 +32,16 @@ else výběr platný
   RS -> DB : prošlé DRAFT / PENDING_APPROVAL -> EXPIRED,\nalokace active = False
   RS -> NO : event expired pro každou expiraci
   NO -> DB : INSERT NotificationRequest
+  RS -> DB : předchozí DRAFT uživatele (BR-09)?
+  alt prošlý hold
+    RS -> DB : předchozí DRAFT -> EXPIRED, outbox expired
+  else platný hold bez replace_draft
+    RS -> DB : COMMIT (jen expirace)
+    RS --> View : ReservationError draft_exists
+    View --> V : upozornění a tlačítko\n„Zrušit předchozí výběr a pokračovat“
+  else platný hold s replace_draft
+    RS -> DB : předchozí DRAFT -> CANCELLED,\nalokace active = False (bez notifikace)
+  end
   RS -> DB : existuje aktivní alokace vybraného sedadla?
   alt obsazeno
     RS -> DB : COMMIT (jen expirace)
@@ -42,6 +53,9 @@ else výběr platný
     alt porušen unique_active_performance_seat
       RS -> DB : ROLLBACK
       RS --> View : ReservationError conflict
+    else porušen one_draft_per_owner (souběh dvou záložek)
+      RS -> DB : ROLLBACK
+      RS --> View : ReservationError draft_exists
     else
       RS -> DB : COMMIT
       RS --> View : Reservation (DRAFT)

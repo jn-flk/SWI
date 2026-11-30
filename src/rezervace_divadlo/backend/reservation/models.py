@@ -87,6 +87,12 @@ class Reservation(models.Model):
                 | models.Q(approval_deadline__isnull=False),
                 name="pending_has_approval_deadline",
             ),
+            # BR-09: at most one unfinished DRAFT per owner.
+            models.UniqueConstraint(
+                fields=["owner"],
+                condition=models.Q(status="DRAFT"),
+                name="one_draft_per_owner",
+            ),
         ]
 
 

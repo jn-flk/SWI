@@ -45,7 +45,7 @@ Pravidla pro úpravy dokumentace (struktura, odkazy, styl) jsou v [AGENTS.md](AG
 | C09 | – | [Implementation, CI and release](evidence-and-evolution/C09-Implementation-CI-Release.md) |
 | C10 | – | [Operations and logs](evidence-and-evolution/C10-Operations-and-Logs.md) |
 | C11 | – | [Validation plan](evidence-and-evolution/C11-Validation-Plan.md) |
-| C12 | – | [Validation execution (method A)](evidence-and-evolution/C12-Validation-Execution.md) |
+| C12 | [Resume draft change](intent-and-change/C12-Resume-Draft-Change.md) | [Validation execution (method A)](evidence-and-evolution/C12-Validation-Execution.md) |
 
 ## Common questions
 

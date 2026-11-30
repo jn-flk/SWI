@@ -43,14 +43,17 @@ uživatele (`User`), ne do rezervace.
 obsahuje OP-01 až OP-05 (`create_reservation`, `check_availability`,
 `confirm_reservation`, `cancel_reservation`, `approve_reservation`), validaci
 držení `touch_reservation` (OP-01a), uvolnění vlastních držení
-`release_draft_reservations` a expiraci `expire_reservations`. Je to jediné
-místo business zápisů.
+`release_draft_reservations`, expiraci `expire_reservations` a read-only
+`current_draft` (aktivní `DRAFT` uživatele). Je to jediné místo business zápisů.
 
 Volající:
 
 - **webové pohledy** ([views.py](../../src/rezervace_divadlo/backend/reservation/views.py)):
   výběr sedadel volá expiraci, uvolnění vlastních držení, dostupnost a
-  vytvoření; kontaktní formulář `touch_reservation`; souhrn `confirm_reservation`;
+  vytvoření (s `replace_draft` po potvrzení náhrady); kontaktní formulář
+  `touch_reservation`; souhrn `confirm_reservation`;
+- **context processor** `reservation.context_processors.active_draft`: na každé
+  stránce volá `current_draft` pro odpočet a tlačítko „Zpět k rezervaci“;
 - **management command** `expire_reservations` (časovač);
 - **testy a shell** — jediná cesta pro `cancel_reservation` a
   `approve_reservation`, které nemají UI.
@@ -85,3 +88,8 @@ vypršené držení; pro přepsání stavu do `EXPIRED` bez další operace mus�
   `touch_reservation` jen jako validaci; neprodlužuje deadline. GET na výběru
   sedadel volá `release_draft_reservations` jen pro vlastníka a dané
   představení, takže návrat do výběru neuvolní cizí holdy.
+- Jedna aktivní `DRAFT` na uživatele (BR-09) hlídá `create_reservation` a
+  podmíněný constraint `one_draft_per_owner`. Vytvoření zamyká nové představení
+  i představení staré `DRAFT` vzestupně podle `pk`.
+- Přehled vlastních potvrzených rezervací v UI chybí; uživatel se k nim po
+  opuštění stránky potvrzení nevrátí.

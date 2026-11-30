@@ -23,7 +23,7 @@ Projekt `src/rezervace_divadlo/`; `manage.py` přidává `backend/` do `sys.path
 | Část | Obsah |
 |---|---|
 | `backend/config/` | nastavení (`settings.py`), URL, WSGI/ASGI, `startup.py` (start a stop log, kontrola konfigurace odesílače) |
-| `backend/reservation/` | modely `Play`, `Hall`, `Seat`, `Performance`, `Reservation`, `ReservationSeat`; služby `services.py`; pohledy `views.py`, formuláře `forms.py`, URL `urls.py`; read-only administrace |
+| `backend/reservation/` | modely `Play`, `Hall`, `Seat`, `Performance`, `Reservation`, `ReservationSeat`; služby `services.py`; pohledy `views.py`, formuláře `forms.py`, URL `urls.py`; context processor `context_processors.py` (aktivní `DRAFT` pro navbar); read-only administrace |
 | `backend/notification/` | model `NotificationRequest` (outbox), `services.py` (zápis), `dispatcher.py` (doručování), `adapters.py` (sendery); read-only administrace |
 | `frontend/templates/` | `base.html`, komponenty, stránky her, výběru sedadel, rezervace a registrace |
 | `frontend/static/` | CSS a JS (`seat_selection.js`, `hold_countdown.js`, `password_toggle.js`) |

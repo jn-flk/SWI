@@ -4,7 +4,7 @@ from unittest.mock import Mock, patch
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AnonymousUser, Permission
-from django.db import OperationalError
+from django.db import IntegrityError, OperationalError, transaction
 from django.test import TestCase, TransactionTestCase
 from django.utils import timezone
 
@@ -87,7 +87,7 @@ class ReservationTests(ReservationFixture, TestCase):
         self.assertEqual(Reservation.objects.count(), 0)
 
     def test_one_occupied_seat_rejects_entire_selection(self):
-        create_reservation(self.user, self.performance.pk, [self.seats[1].pk], now=self.now)
+        create_reservation(self.other_user, self.performance.pk, [self.seats[1].pk], now=self.now)
         with self.assertRaises(ReservationError) as error:
             self.create(3)
         self.assertEqual(error.exception.code, "unavailable")
@@ -142,7 +142,7 @@ class ReservationTests(ReservationFixture, TestCase):
         )
         later = stale.hold_until
         create_reservation(
-            self.other_user, self.performance.pk, [self.seats[1].pk],
+            self.approver, self.performance.pk, [self.seats[1].pk],
             now=later - timedelta(minutes=1),
         )
         with self.assertRaises(ReservationError) as error:
@@ -439,3 +439,83 @@ class ReservationNotificationFlowTests(ReservationFixture, TransactionTestCase):
                 item = NotificationRequest.objects.get(pk=message.id)
                 self.assertEqual(item.status, NotificationRequest.Status.SENT)
         self.assertEqual(dispatch_notifications(sender=sender)["attempted"], 0)
+
+
+class SingleDraftTests(ReservationFixture, TestCase):
+    """BR-09: at most one active DRAFT per user (C12 resume-draft change, AC-06 to AC-09)."""
+
+    def setUp(self):
+        super().setUp()
+        self.later_performance = Performance.objects.create(
+            hall=self.hall, play=self.play, start_at=self.now + timedelta(days=5)
+        )
+
+    def create_later(self, *, replace_draft=False, now=None):
+        return create_reservation(
+            self.user, self.later_performance.pk, [self.seats[5].pk],
+            replace_draft=replace_draft, now=now or self.now,
+        )
+
+    def test_second_draft_without_confirmation_is_rejected(self):
+        first = self.create(1)
+        with self.assertRaises(ReservationError) as error:
+            self.create_later()
+        self.assertEqual(error.exception.code, "draft_exists")
+        first.refresh_from_db()
+        self.assertEqual(first.status, Reservation.Status.DRAFT)
+        self.assertEqual(Reservation.objects.count(), 1)
+
+    def test_confirmed_replacement_cancels_previous_draft_without_notification(self):
+        first = self.create(2)
+        second = self.create_later(replace_draft=True)
+        first.refresh_from_db()
+        self.assertEqual(first.status, Reservation.Status.CANCELLED)
+        self.assertFalse(first.allocations.filter(active=True).exists())
+        self.assertTrue(check_availability(self.performance.pk, now=self.now)[self.seats[0].pk])
+        self.assertEqual(second.status, Reservation.Status.DRAFT)
+        self.assertFalse(NotificationRequest.objects.filter(reservation_id=first.pk).exists())
+
+    def test_replacement_on_same_performance_frees_overlapping_seats(self):
+        first = self.create(2)
+        second = create_reservation(
+            self.user, self.performance.pk, [self.seats[0].pk],
+            replace_draft=True, now=self.now,
+        )
+        first.refresh_from_db()
+        self.assertEqual(first.status, Reservation.Status.CANCELLED)
+        self.assertEqual(list(second.seats.all()), [self.seats[0]])
+
+    def test_lapsed_previous_draft_expires_without_confirmation(self):
+        first = self.create(1)
+        second = self.create_later(now=first.hold_until)
+        first.refresh_from_db()
+        self.assertEqual(first.status, Reservation.Status.EXPIRED)
+        self.assertEqual(second.status, Reservation.Status.DRAFT)
+
+    def test_confirmed_and_other_users_reservations_are_not_limited(self):
+        confirm_reservation(self.user, self.create(1).pk, now=self.now)
+        create_reservation(self.other_user, self.later_performance.pk, [self.seats[6].pk], now=self.now)
+        self.assertEqual(self.create_later().status, Reservation.Status.DRAFT)
+
+    def test_database_allows_only_one_draft_per_owner(self):
+        self.create(1)
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Reservation.objects.create(
+                owner=self.user, performance=self.later_performance,
+                status=Reservation.Status.DRAFT, hold_until=self.now + timedelta(minutes=15),
+            )
+
+    def test_parallel_draft_constraint_is_reported_as_draft_exists(self):
+        with patch.object(
+            services.Reservation.objects, "create",
+            side_effect=IntegrityError("UNIQUE constraint failed: reservation_reservation.owner_id"),
+        ):
+            with self.assertRaises(ReservationError) as error:
+                self.create(1)
+        self.assertEqual(error.exception.code, "draft_exists")
+
+    def test_current_draft_ignores_lapsed_hold(self):
+        draft = self.create(1)
+        self.assertEqual(services.current_draft(self.user, now=self.now), draft)
+        self.assertIsNone(services.current_draft(self.user, now=draft.hold_until))
+        self.assertIsNone(services.current_draft(AnonymousUser()))
