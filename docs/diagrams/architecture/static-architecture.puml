@@ -1,0 +1,44 @@
+@startuml
+title G2 — Statická architektura
+left to right direction
+skinparam componentStyle rectangle
+
+actor "Návštěvník" as V
+
+package "Reservation System (Django)" {
+  component "Webový frontend\nviews.py, forms.py, šablony" as WEB
+  component "Správa rezervací\nživotní cyklus + oprávnění\nvlastní: stav životního cyklu" as RM
+  component "Dostupnost a alokace\ndostupnost + blokování sedadel\nvlastní: invariant aktivní alokace" as AA
+  component "Schvalovací workflow\nschvalovací politika + rozhodnutí\nvlastní: rozhodnutí/lhůta schválení" as AW
+  component "Plánovač expirace\nexpire_reservations" as ES
+  component "Notification outbox\nnotification.services" as NO
+  component "Notification dispatch\ndispatcher + sendery" as ND
+  database "Relační persistence\nDjango ORM / SQLite" as DB
+}
+
+component "Služba notifikací" as NS
+
+V --> WEB : HTTP (HTML)
+WEB --> RM : vytvořit / touch / confirm /\nuvolnit vlastní DRAFT
+WEB --> AA : dostupnost
+RM --> AA : vytvoření alokace /\nuvolnění sedadel
+RM --> AW : vyhodnocení schválení
+AW --> RM : přechod schválit nebo zamítnout
+ES --> RM : expirace rezervace
+RM --> NO : transakční zápis\nNotificationRequest
+RM --> DB : uložení životního cyklu
+AA --> DB : uložení alokací
+NO --> DB : outbox
+ND --> DB : claim / SENT / FAILED
+ND --> NS : asynchronní doručení\nmimo DB transakci
+
+note right of RM
+  Aplikace reservation + notification;
+  business zápisy procházejí services.py.
+  Mapování na kód: Architecture design, část G.
+end note
+note bottom of AA
+  Unikátnost aktivní alokace vynucuje
+  constraint unique_active_performance_seat.
+end note
+@enduml

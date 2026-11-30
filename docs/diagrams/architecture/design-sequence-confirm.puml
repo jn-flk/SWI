@@ -1,0 +1,47 @@
+@startuml
+title H1 — Návrhový sekvenční diagram: potvrzení rezervace
+
+actor Návštěvník as Visitor
+participant "Webový frontend\nreservation_summary" as WEB
+participant "Správa rezervací\nconfirm_reservation" as RM
+participant "Schvalovací workflow\n_requires_approval, _check_lead_time" as AW
+database "SQLite" as DB
+participant "Notification outbox\nrecord_notification" as NO
+participant "Notification dispatch\n(jiný proces)" as ND
+participant "Služba notifikací" as NS
+
+Visitor -> WEB : POST souhrn
+WEB -> RM : confirm_reservation(user, id)
+RM -> DB : BEGIN IMMEDIATE;\nzamknout představení, pak rezervaci
+RM -> RM : ověřit vlastníka
+alt vypršela lhůta držení
+  RM -> DB : nastavit EXPIRED, deaktivovat alokace
+  RM -> NO : zapsat expired
+  RM -> DB : commit
+  RM --> WEB : ReservationError(expired)
+  WEB --> Visitor : zpráva + návrat na výběr sedadel
+else držení platí
+  RM -> RM : zkontrolovat DRAFT a aktivní sedadla\n(bez nové kontroly kolize)
+  RM -> AW : vyžaduje schválení? kontrola předstihu
+  alt příliš pozdě
+    AW --> RM : too_late / approval_too_late
+    RM --> WEB : ReservationError
+  else přímé potvrzení
+    RM -> DB : nastavit CONFIRMED, zrušit lhůtu držení
+    RM -> DB : commit
+    RM --> WEB : rezervace
+  else vyžaduje schválení
+    RM -> DB : nastavit PENDING_APPROVAL,\nlhůta schválení = now + 24 h
+    RM -> NO : zapsat approval_requested
+    NO -> DB : INSERT ve stejné transakci
+    RM -> DB : commit rezervace + outbox
+    RM --> WEB : rezervace
+  end
+  WEB --> Visitor : stránka úspěchu nebo zpráva
+end
+
+== později, mimo transakci rezervace ==
+ND -> DB : převzít PENDING záznam (claim)
+ND -> NS : odeslat
+ND -> DB : SENT / opakování / FAILED
+@enduml

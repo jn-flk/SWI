@@ -1,8 +1,8 @@
 # C05 — DD Verification Evidence
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Detailed design](../architecture-and-decisions/C05-Detailed-Design.md) · **Status:** snapshot @ C05 (`5f52864`)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Detailed design](../architecture-and-decisions/Detailed-Design.md) · **Status:** snapshot @ C05 (`5f52864`)
 
-DD znamená detailní návrh, viz [C05-Detailed-Design.md](../architecture-and-decisions/C05-Detailed-Design.md),
+DD znamená detailní návrh, viz [Detailed-Design.md](../architecture-and-decisions/Detailed-Design.md),
 kde jsou vysvětleny i pojmy jako claim, lease a fencing.
 
 ## Tests derived from the detailed design
@@ -145,6 +145,15 @@ rezervační službou. Obojí je doplněno testy výše. Chybějící přechod v
 modelu je nesoulad v DD — kód je správně (zabraňuje věčnému `PENDING` záznamu),
 proto se upraví DD, ne kód.
 
+### C03 baseline → C05 design
+
+| Předpoklad C03 | Návrhové rozhodnutí C05 |
+|---|---|
+| Callback `on_commit` volá lokální loggingový adaptér | Rezervační transakce zapisuje trvalý outbox řádek přímo. |
+| Notifikační služba nemá opakování | Dispatcher vlastní opakování, backoff, lease a terminální selhání. |
+| Notifikační integrace je post-commit vedlejší účinek | Integrace je rozdělena na transakční zápis a asynchronní doručení. |
+| Jeden lokální adaptér | `NotificationSender` podporuje loggingový i HTTP adaptér. |
+
 ## Remaining design risks
 
 - Doručení typu at-least-once může po pádu workeru vytvořit duplicity.
@@ -164,7 +173,7 @@ Testy odvozené z DD a tato verifikace: tag `C05` (`5f52864`, merge PR #15).
 ## Create Reservation — DD verification
 
 Ověření detailního návrhu `create_reservation` z části
-[Create Reservation — detailed design](../architecture-and-decisions/C05-Detailed-Design.md#create-reservation--detailed-design).
+[Create Reservation — detailed design](../architecture-and-decisions/Detailed-Design.md#create-reservation--detailed-design).
 
 ### Tests derived from the Create design
 

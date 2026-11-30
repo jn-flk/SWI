@@ -1,6 +1,6 @@
 # C01 — Project Frame
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Tech stack](../architecture-and-decisions/C01-Tech-Stack-and-Key-Decisions.md) · [Engineering spike](../evidence-and-evolution/C01-Engineering-Spike.md) · **Status:** snapshot @ C01 (`1137bbf`)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Tech stack](../architecture-and-decisions/Tech-Stack-and-Key-Decisions.md) · [Engineering spike](../evidence-and-evolution/C01-Engineering-Spike.md) · **Status:** snapshot @ C01 (`1137bbf`)
 
 - **Resource:** sedadlo
 - **Reservation:** konkrétní představení

@@ -9,21 +9,37 @@ Rules for anyone (person or AI agent) who edits the documentation.
 | `intent-and-change/` | What the system must do: domain, rules, states, operations |
 | `architecture-and-decisions/` | How the system is built and why |
 | `evidence-and-evolution/` | Proof: tests, verification, assessment, risks |
-| `diagrams/c0X/` | PlantUML sources (`.puml`) and rendered images (`.png`) |
+| `diagrams/behaviour/` | Use case, state and activity diagrams |
+| `diagrams/architecture/` | Context, static, runtime, ownership, sequence and class views |
+| `diagrams/design/` | Detailed-design views |
 
-- One file per exercise and topic: `C0X-Short-Topic.md`, for example `C05-Detailed-Design.md`.
-- The first-level heading is `# C0X — Title`.
+Every diagram folder holds PlantUML sources (`.puml`) and rendered images (`.png`).
+
+### Living and snapshot documents
+
+- **Living:** the root [README.md](../README.md), every document in
+  `architecture-and-decisions/` and every diagram in `diagrams/`. They always
+  describe the current code. A code change that makes them wrong must update
+  them in the same change. They carry no status stamp.
+- **Snapshot:** every document in `intent-and-change/`,
+  `evidence-and-evolution/` and `TRACEABILITY.md`. The navigation line ends
+  with `**Status:** snapshot @ <tag> (<commit>)`, for example
+  ``**Status:** snapshot @ C03 (`1799c7b`)``. The stamp is the tag or commit of
+  the exercise that created the document; later edits do not change it.
+- A snapshot statement that a later change made false is not rewritten. Add a
+  line `→ **Superseded:** …` with a link to the document that replaces it.
+- Diagrams are living. If the text of a snapshot differs from its diagram,
+  the diagram describes the current code.
+- `NAVIGATOR.md` and `AGENTS.md` are indexes and rules; they have no stamp.
+
+### Naming
+
+- Snapshot documents: one file per exercise and topic, `C0X-Short-Topic.md`,
+  with the first-level heading `# C0X — Title`.
+- Living documents: `Short-Topic.md` without an exercise prefix, for example
+  `Detailed-Design.md`, with the heading `# Title`.
 - Under the heading, each document has one navigation line: links to the
-  navigator, the traceability table and the other documents of the same exercise.
-- The navigation line ends with `**Status:** snapshot @ <tag> (<commit>)`, for
-  example ``**Status:** snapshot @ C03 (`1799c7b`)``. The stamp is the tag or
-  commit of the exercise that created the document. Later edits do not change
-  the stamp. Every document in `docs/*/` and `TRACEABILITY.md` has a stamp;
-  `NAVIGATOR.md` and `AGENTS.md` do not.
-- A statement that a later exercise made false is not rewritten. Add a line
-  `→ **Superseded:** …` with a link to the document that replaces it.
-- The root [README.md](../README.md) is the only living document. It always
-  describes the current code, including the current test count.
+  navigator, the traceability table and the related documents.
 - [NAVIGATOR.md](NAVIGATOR.md) is the index of all documents.
 - [TRACEABILITY.md](TRACEABILITY.md) links each requirement and rule to code and tests.
 
@@ -34,8 +50,10 @@ Rules for anyone (person or AI agent) who edits the documentation.
    navigation lines of the related documents.
 2. **Update traceability.** A new or changed requirement, rule, service
    function or test must be reflected in [TRACEABILITY.md](TRACEABILITY.md).
-3. **Update the README.** If the change affects the test count, the run
-   instructions or the current behaviour, update the root `README.md`.
+3. **Update living documents.** If the change affects the test count, the run
+   instructions or the current behaviour, update the root `README.md`, the
+   affected documents in `architecture-and-decisions/` and the affected
+   diagrams. Re-render every changed `.puml` to its `.png`.
 4. **Keep every link working.** When a file moves or is renamed, update all
    links to it in `docs/` and in the root `README.md`.
 5. **Run the link check** from the repository root. It must print `broken 0`.
@@ -72,7 +90,7 @@ print('links', n, 'broken', bad)
   `BR-04 (Confirmation policy)`, `OP-03 (Confirm Reservation)` or
   `statická architektura (G2)`. Explain jargon once, or link to where it is
   explained, such as the "Glossary" section in
-  [C05-Detailed-Design.md](architecture-and-decisions/C05-Detailed-Design.md).
+  [Detailed-Design.md](architecture-and-decisions/Detailed-Design.md).
 - **Readable formatting.** Labels are headings or bold, never plain text that
   runs into the next line. Use lists and tables for anything list-like.
 - **Language.** All headings and bold labels are in English. Body text is in

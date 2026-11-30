@@ -1,6 +1,6 @@
 # C02 — Domain rules
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [States](../intent-and-change/C02-States-and-Transitions.md) · [Operations](../intent-and-change/C02-Operations-and-Requirements.md) · [Domain model](../architecture-and-decisions/C02-Domain-Model-and-Limitations.md) · [C02 evidence](../evidence-and-evolution/C02-Specification-to-Running-App.md) · **Status:** snapshot @ C02 (`6ebfcc1`)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [States](../intent-and-change/C02-States-and-Transitions.md) · [Operations](../intent-and-change/C02-Operations-and-Requirements.md) · [Domain model](../architecture-and-decisions/Domain-Model-and-Limitations.md) · [C02 evidence](../evidence-and-evolution/C02-Specification-to-Running-App.md) · **Status:** snapshot @ C02 (`6ebfcc1`)
 
 Změna C02 rozšiřuje rezervaci o výběr více sedadel, schvalování hromadných
 rezervací a automatické vypršení pevných držení nebo dlouho čekajících stavů.

@@ -7,9 +7,10 @@
 
 **Dokumentace:** [Navigátor dokumentace](docs/NAVIGATOR.md) — rozcestník všech dokumentů, diagramů a klíčových souborů kódu.
 
-Tento README je jediný **živý** dokument: vždy popisuje aktuální kód.
-Dokumenty v `docs/` jsou snapshoty svého cvičení; tag nebo commit, ke kterému
-platí, je uveden v navigačním řádku každého z nich.
+Tento README, dokumenty v `docs/architecture-and-decisions/` a všechny
+diagramy jsou **živé**: vždy popisují aktuální kód. Specifikace a evidence
+v `docs/` jsou snapshoty svého cvičení; tag nebo commit, ke kterému platí,
+je uveden v navigačním řádku každého z nich.
 
 **Testy:** 77/77 prochází — 53 v `reservation` (33 služby, 2 souběh,
 18 frontendové pohledy) a 24 v `notification`. Neotestované chování je v části
@@ -59,8 +60,8 @@ a operace v [Operations and requirements](docs/intent-and-change/C02-Operations-
   Exkluzivitu sedadla vynucuje podmíněný unikátní constraint na `ReservationSeat`.
 - **`backend/notification`:** transakční outbox (`NotificationRequest`) a
   dispatcher s retry, backoffem a lease; sender loguje lokálně nebo posílá HTTP.
-  Rozhodnutí je ADR-01 v [Architecture design](docs/architecture-and-decisions/C03-Architecture-Design.md),
-  detailní návrh v [C05](docs/architecture-and-decisions/C05-Detailed-Design.md).
+  Rozhodnutí je ADR-01 v [Architecture design](docs/architecture-and-decisions/Architecture-Design.md),
+  detailní návrh v [C05](docs/architecture-and-decisions/Detailed-Design.md).
 - **`frontend/`:** šablony Django (`base.html`, komponenty) a statické CSS/JS.
   Průchod: seznam her → termíny hry → výběr sedadel → kontaktní údaje →
   souhrn → potvrzení.

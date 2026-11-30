@@ -1,0 +1,32 @@
+@startuml
+title Implementace Confirm Reservation
+top to bottom direction
+skinparam componentStyle rectangle
+
+rectangle "Prohlížeč\nPOST /reservations/<id>/summary/" as Caller
+
+package "reservation" {
+    component "views.py\nreservation_summary" as View
+    component "services.py\nkontroly a přechod" as Services
+    component "models.py\nstav a DB omezení" as Models
+}
+package "notification" {
+    component "services.py\nrecord_notification" as Outbox
+    component "dispatcher.py + adapters.py\n(proces dispatch_notifications)" as Dispatch
+}
+component "settings.py\nlimity a DB konfigurace" as Settings
+database "SQLite" as DB
+component "Django auth" as Auth <<framework>>
+component "Služba notifikací" as NS
+
+Caller --> View
+View --> Services : confirm_reservation
+Services --> Models : načte / uloží přes ORM
+Services --> Settings : čte limity RESERVATION_*
+Services --> Auth : ověří oprávnění
+Services --> Outbox : approval_requested / expired\nve stejné transakci
+Models --> DB
+Outbox --> DB : INSERT NotificationRequest
+Dispatch --> DB : claim / SENT / FAILED
+Dispatch --> NS : send mimo transakci
+@enduml

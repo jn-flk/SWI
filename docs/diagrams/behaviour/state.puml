@@ -1,0 +1,56 @@
+@startuml
+!pragma layout smetana
+title Stavový diagram
+hide empty description
+
+state DRAFT #FFE8B3 : blokuje sedadla
+state PENDING_APPROVAL #FFE8B3 : blokuje sedadla
+state CONFIRMED #FFE8B3 : blokuje sedadla
+state REJECTED
+state EXPIRED
+state CANCELLED
+
+[*] --> DRAFT : create (OP-01)\n[sedadla volná, aktivní a ze sálu představení,\n do začátku > 15 min,\n hromadná nebo celý sál ≥ 24 h]\n/ zablokovat sedadla, hold_until = now + 15 min
+
+DRAFT --> CONFIRMED : confirm (OP-03)\n[hold platí, sedadla aktivní,\n do začátku > 15 min,\n ≤ 10 sedadel a není celý sál]
+DRAFT --> PENDING_APPROVAL : confirm (OP-03)\n[hold platí, sedadla aktivní,\n > 10 sedadel nebo celý sál,\n do začátku ≥ 24 h]\n/ approval_deadline = now + 24 h,\n outbox approval_requested
+DRAFT --> DRAFT : validate hold (OP-01a)\n[hold platí]\n/ hold_until se nemění
+DRAFT --> CANCELLED : návrat na výběr sedadel\n[vlastní DRAFT]\n/ uvolnit sedadla
+DRAFT --> CANCELLED : cancel (OP-04)\n[now < start (BR-03)]\n/ uvolnit sedadla
+DRAFT --> EXPIRED : now ≥ hold_until\n/ uvolnit sedadla, outbox expired
+
+PENDING_APPROVAL --> CONFIRMED : approve (OP-05)\n[oprávněn, lhůta platí, now < start]\n/ outbox approved
+PENDING_APPROVAL --> REJECTED : reject (OP-05)\n[oprávněn, lhůta platí, now < start]\n/ uvolnit sedadla, outbox rejected
+PENDING_APPROVAL --> EXPIRED : now ≥ approval_deadline,\nnebo rozhodnutí po začátku představení\n/ uvolnit sedadla, outbox expired
+PENDING_APPROVAL --> CANCELLED : cancel (OP-04)\n[now < start (BR-03)]\n/ uvolnit sedadla
+
+CONFIRMED --> CANCELLED : cancel (OP-04)\n[now < start (BR-03)]\n/ uvolnit sedadla
+CANCELLED --> CANCELLED : cancel (OP-04)\n/ idempotentní úspěch, i po začátku
+
+REJECTED --> [*]
+EXPIRED --> [*]
+CANCELLED --> [*]
+
+note right of DRAFT
+  Sedadla se blokují už při vytvoření
+  (atomicky s kontrolou dostupnosti).
+  Hold je pevně 15 minut od vytvoření;
+  aktivita ho neprodlužuje.
+  Expiraci provede časovač nebo kterákoli
+  zapisující operace (líná expirace).
+end note
+
+note right of PENDING_APPROVAL
+  „Celý sál“ počítá i neaktivní sedadla;
+  sál s neaktivním sedadlem tuto podmínku
+  splnit nemůže.
+  Přímé potvrzení, zrušení ani uvolnění
+  notifikaci nezapisují.
+end note
+
+legend right
+  <back:#FFE8B3>   </back> stav blokuje sedadla
+  ostatní koncové stavy sedadla neblokují
+  Chybové kódy: Detailed design
+endlegend
+@enduml

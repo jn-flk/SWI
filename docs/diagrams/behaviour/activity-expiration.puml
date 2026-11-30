@@ -1,0 +1,29 @@
+@startuml
+title Diagram aktivit – Expirace rezervace
+
+|Systém|
+start
+:Spouštěč: časovač expire_reservations\n(jednorázově nebo --watch, interval 1 s),\nnebo líná expirace uvnitř zapisující operace\na při otevření výběru sedadel;
+:Zamknout představení (podle pk),\npotom jeho rezervace;
+if (Stav = DRAFT a now ≥ hold_until\n(15 min od vytvoření)?) then (ano)
+  :Nastavit stav EXPIRED;
+elseif (Stav = PENDING_APPROVAL a now ≥ approval_deadline\n(24 h od potvrzení)?) then (ano)
+  :Nastavit stav EXPIRED;
+else (ne)
+  :Nic nedělat\n(už potvrzeno, rozhodnuto nebo zrušeno);
+  stop
+endif
+
+note right
+  **Souběh s confirm / approve / cancel / touch:**
+  Zámky serializují operace. Operace, která
+  přijde po deadlinu, expiraci provede sama
+  a vrátí chybu „vypršeno“; přijde-li až po
+  expiraci, dostane „neplatný stav“.
+  Opakovaný běh je idempotentní.
+end note
+
+:Uvolnit blokovaná sedadla;
+:Zapsat outbox event expired\n(dispatcher upozorní vlastníka později);
+stop
+@enduml

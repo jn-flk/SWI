@@ -1,6 +1,6 @@
 # C03 — Architecture Evidence
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [AS-IS mapping](../architecture-and-decisions/C03-AS-IS-Mapping.md) · [Architecture design](../architecture-and-decisions/C03-Architecture-Design.md) · **Status:** snapshot @ C03 (`1799c7b`)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [AS-IS mapping](../architecture-and-decisions/Confirm-Reservation-Implementation.md) · [Architecture design](../architecture-and-decisions/Architecture-Design.md) · **Status:** snapshot @ C03 (`1799c7b`)
 
 **Baseline:** v0.2
 
@@ -45,13 +45,13 @@ je za adapter boundary a je volán přes post-commit notifikaci.
 
 ## Views
 
-- doménový třídní model — [domain-model.puml](../diagrams/c03/domain-model.puml)
-- kontext (G1) — [context.puml](../diagrams/c03/context.puml)
-- statická architektura (G2) — [static-architecture.puml](../diagrams/c03/static-architecture.puml)
-- vlastnictví přechodů (G3) — [state-ownership.puml](../diagrams/c03/state-ownership.puml)
-- runtime a nasazení (G4) — [runtime-deployment.puml](../diagrams/c03/runtime-deployment.puml)
-- sekvence Confirm (H1) — [design-sequence-confirm.puml](../diagrams/c03/design-sequence-confirm.puml)
-- návrhový třídní diagram (H2) — [focused-design-class.puml](../diagrams/c03/focused-design-class.puml)
+- doménový třídní model — [domain-model.puml](../diagrams/architecture/domain-model.puml)
+- kontext (G1) — [context.puml](../diagrams/architecture/context.puml)
+- statická architektura (G2) — [static-architecture.puml](../diagrams/architecture/static-architecture.puml)
+- vlastnictví přechodů (G3) — [state-ownership.puml](../diagrams/architecture/state-ownership.puml)
+- runtime a nasazení (G4) — [runtime-deployment.puml](../diagrams/architecture/runtime-deployment.puml)
+- sekvence Confirm (H1) — [design-sequence-confirm.puml](../diagrams/architecture/design-sequence-confirm.puml)
+- návrhový třídní diagram (H2) — [focused-design-class.puml](../diagrams/architecture/focused-design-class.puml)
 
 ## Cross-view issues found/resolved
 
