@@ -1,6 +1,6 @@
 # C03 — Current implementation of Confirm Reservation (AS-IS)
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Architecture design](../architecture-and-decisions/C03-Architecture-Design.md) · [C03 evidence](../evidence-and-evolution/C03-Architecture-Evidence.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Architecture design](../architecture-and-decisions/C03-Architecture-Design.md) · [C03 evidence](../evidence-and-evolution/C03-Architecture-Evidence.md) · **Status:** snapshot @ C03 (`1799c7b`)
 
 ## Traced scenario
 

@@ -1,6 +1,6 @@
 # C02 — Domain model and known limitations
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Domain rules](../intent-and-change/C02-Domain-Rules.md) · [States](../intent-and-change/C02-States-and-Transitions.md) · [Operations](../intent-and-change/C02-Operations-and-Requirements.md) · [C02 evidence](../evidence-and-evolution/C02-Specification-to-Running-App.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Domain rules](../intent-and-change/C02-Domain-Rules.md) · [States](../intent-and-change/C02-States-and-Transitions.md) · [Operations](../intent-and-change/C02-Operations-and-Requirements.md) · [C02 evidence](../evidence-and-evolution/C02-Specification-to-Running-App.md) · **Status:** snapshot @ C02 (`6ebfcc1`)
 
 ## Domain model
 
@@ -46,6 +46,8 @@ změny stavu. Pro pravidelné přepisování stavu do `EXPIRED` musí časovač 
 
 - Notification Service zatím pouze zapisuje události do lokálního logu;
   externí doručování a jeho retry nejsou implementované.
+  → **Superseded:** od C05 transakční outbox a dispatcher s retry, viz
+  [C05-Detailed-Design.md](C05-Detailed-Design.md).
 - SQLite serializuje všechny spisovatele. Současná jednoduchá sada testuje
   hraniční případy sekvenčně; neověřuje paralelní zápisy ani produkční výkon.
 - Záznamy C01 migrace zachová jako `CONFIRMED` bez známého vlastníka;

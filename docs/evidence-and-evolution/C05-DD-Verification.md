@@ -1,6 +1,6 @@
 # C05 — DD Verification Evidence
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Detailed design](../architecture-and-decisions/C05-Detailed-Design.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Detailed design](../architecture-and-decisions/C05-Detailed-Design.md) · **Status:** snapshot @ C05 (`5f52864`)
 
 DD znamená detailní návrh, viz [C05-Detailed-Design.md](../architecture-and-decisions/C05-Detailed-Design.md),
 kde jsou vysvětleny i pojmy jako claim, lease a fencing.
@@ -242,7 +242,7 @@ souběžné běhy nad SQLite zámek skutečně vyvolávají.
 
 Spuštěno 16. 11. 2026 na Linuxu, Python 3.14.10, Django 6.1.2, nad
 pracovním stromem větve `c10-after-presentation-doc-revision` (základ
-`be0b3be`, změny zatím necommitnuté):
+`be0b3be`; změny commitnuté v `99a4d26`):
 
 ```text
 python src/rezervace_divadlo/manage.py test notification reservation

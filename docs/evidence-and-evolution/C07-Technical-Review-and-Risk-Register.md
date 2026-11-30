@@ -1,6 +1,6 @@
 # C07 — Finding disposition, technical arguments and risk register
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C06 assessment](../evidence-and-evolution/C06-Internal-Evidence-Assessment.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C06 assessment](../evidence-and-evolution/C06-Internal-Evidence-Assessment.md) · **Status:** snapshot @ C07 (`77edd31`)
 
 ## Disposition of findings F1–F3 from the C06 assessment
 
@@ -38,7 +38,7 @@
 
 - Datum: 1. 11. 2026; větev `c08-verification` nad `ca2a9c5` (PR #18)
   + doplněné testy Confirm a diagram OP-02.
-- Reporting commit / tag: doplnit po commitu (návrh: tag `C08`).
+- Reporting commit / tag: `77edd31` (merge PR #19, tag `C07`).
 - Prostředí: Python 3.11.9, Django 5.2.18, SQLite.
 
 ```text

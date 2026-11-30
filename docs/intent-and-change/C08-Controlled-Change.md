@@ -1,6 +1,6 @@
 # C08 — Controlled change
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C02 domain rules](C02-Domain-Rules.md) · [C09 release](../evidence-and-evolution/C09-Implementation-CI-Release.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C02 domain rules](C02-Domain-Rules.md) · [C09 release](../evidence-and-evolution/C09-Implementation-CI-Release.md) · **Status:** snapshot @ C08 (`06e7a87`)
 
 ## Baseline
 

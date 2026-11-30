@@ -1,6 +1,6 @@
 # C03 — Architecture Evidence
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [AS-IS mapping](../architecture-and-decisions/C03-AS-IS-Mapping.md) · [Architecture design](../architecture-and-decisions/C03-Architecture-Design.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [AS-IS mapping](../architecture-and-decisions/C03-AS-IS-Mapping.md) · [Architecture design](../architecture-and-decisions/C03-Architecture-Design.md) · **Status:** snapshot @ C03 (`1799c7b`)
 
 **Baseline:** v0.2
 

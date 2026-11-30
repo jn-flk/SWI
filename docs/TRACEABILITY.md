@@ -1,6 +1,6 @@
 # Traceability
 
-← [Navigator](NAVIGATOR.md)
+← [Navigator](NAVIGATOR.md) · **Status:** snapshot @ `8afd74f`
 
 Každý požadavek a pravidlo s místem v kódu a testy, které ho ověřují.
 Požadavky jsou v [Operations and requirements](intent-and-change/C02-Operations-and-Requirements.md),

@@ -15,6 +15,15 @@ Rules for anyone (person or AI agent) who edits the documentation.
 - The first-level heading is `# C0X — Title`.
 - Under the heading, each document has one navigation line: links to the
   navigator, the traceability table and the other documents of the same exercise.
+- The navigation line ends with `**Status:** snapshot @ <tag> (<commit>)`, for
+  example ``**Status:** snapshot @ C03 (`1799c7b`)``. The stamp is the tag or
+  commit of the exercise that created the document. Later edits do not change
+  the stamp. Every document in `docs/*/` and `TRACEABILITY.md` has a stamp;
+  `NAVIGATOR.md` and `AGENTS.md` do not.
+- A statement that a later exercise made false is not rewritten. Add a line
+  `→ **Superseded:** …` with a link to the document that replaces it.
+- The root [README.md](../README.md) is the only living document. It always
+  describes the current code, including the current test count.
 - [NAVIGATOR.md](NAVIGATOR.md) is the index of all documents.
 - [TRACEABILITY.md](TRACEABILITY.md) links each requirement and rule to code and tests.
 
@@ -25,9 +34,11 @@ Rules for anyone (person or AI agent) who edits the documentation.
    navigation lines of the related documents.
 2. **Update traceability.** A new or changed requirement, rule, service
    function or test must be reflected in [TRACEABILITY.md](TRACEABILITY.md).
-3. **Keep every link working.** When a file moves or is renamed, update all
+3. **Update the README.** If the change affects the test count, the run
+   instructions or the current behaviour, update the root `README.md`.
+4. **Keep every link working.** When a file moves or is renamed, update all
    links to it in `docs/` and in the root `README.md`.
-4. **Run the link check** from the repository root. It must print `broken 0`.
+5. **Run the link check** from the repository root. It must print `broken 0`.
 
 ```bash
 python3 -c "

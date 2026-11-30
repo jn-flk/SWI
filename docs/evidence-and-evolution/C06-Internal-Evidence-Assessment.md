@@ -1,6 +1,6 @@
 # C06 — Internal Evidence Assessment
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C07 review and risks](../evidence-and-evolution/C07-Technical-Review-and-Risk-Register.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C07 review and risks](../evidence-and-evolution/C07-Technical-Review-and-Risk-Register.md) · **Status:** snapshot @ C06 (`326815d`)
 
 ## Assessed baseline
 

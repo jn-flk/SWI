@@ -1,6 +1,6 @@
 # C11 — Validation plan
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C10 operations and logs](C10-Operations-and-Logs.md) · [C02 operations and requirements](../intent-and-change/C02-Operations-and-Requirements.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C10 operations and logs](C10-Operations-and-Logs.md) · [C02 operations and requirements](../intent-and-change/C02-Operations-and-Requirements.md) · **Status:** snapshot @ C11 (`12c49cb`)
 
 ## Společný základ
 

@@ -1,6 +1,6 @@
 # C09 — Implementation, CI and release
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C08 change](../intent-and-change/C08-Controlled-Change.md) · [C07 risk register](C07-Technical-Review-and-Risk-Register.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C08 change](../intent-and-change/C08-Controlled-Change.md) · [C07 risk register](C07-Technical-Review-and-Risk-Register.md) · **Status:** snapshot @ C09 (`be0b3be`)
 
 ## Before and after
 

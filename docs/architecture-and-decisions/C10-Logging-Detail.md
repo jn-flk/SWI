@@ -1,6 +1,6 @@
 # C10 — Logging Detail
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C05 Detailed Design](C05-Detailed-Design.md) · [C10 evidence](../evidence-and-evolution/C10-Operations-and-Logs.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C05 Detailed Design](C05-Detailed-Design.md) · [C10 evidence](../evidence-and-evolution/C10-Operations-and-Logs.md) · **Status:** snapshot @ C10 (`1a4d5df`)
 
 Přehled všech logovacích záznamů, které aplikace zapisuje: kde vznikají,
 proč a s jakou úrovní.

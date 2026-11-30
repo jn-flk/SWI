@@ -1,6 +1,6 @@
 # C05 — Detailed Design
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C05 evidence](../evidence-and-evolution/C05-DD-Verification.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C05 evidence](../evidence-and-evolution/C05-DD-Verification.md) · **Status:** snapshot @ C05 (`5f52864`)
 
 ## Selected architecture responsibility / software unit
 

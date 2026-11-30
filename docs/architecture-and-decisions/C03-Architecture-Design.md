@@ -1,6 +1,6 @@
 # C03 — Architecture design
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [AS-IS mapping](../architecture-and-decisions/C03-AS-IS-Mapping.md) · [C03 evidence](../evidence-and-evolution/C03-Architecture-Evidence.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [AS-IS mapping](../architecture-and-decisions/C03-AS-IS-Mapping.md) · [C03 evidence](../evidence-and-evolution/C03-Architecture-Evidence.md) · **Status:** snapshot @ C03 (`1799c7b`)
 
 Sledovaný scénář zůstává OP-03 (Confirm Reservation), konkrétně větev
 `DRAFT → PENDING_APPROVAL` (více než 10 sedadel) s pozdějším OP-05 (Approve Reservation).
