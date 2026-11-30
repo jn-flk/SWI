@@ -53,3 +53,12 @@ Chování ze specifikace, které žádný test neověřuje:
 | AC-03 — expirace na hranici uvolní alokace | `_expire_one`, `confirm_reservation` | `test_confirm_at_hold_deadline_expires_reservation` |
 | AC-04 — návrat ruší jen vlastní hold | `release_draft_reservations` | `test_returning_to_seat_selection_releases_own_active_hold`, `test_returning_to_seat_selection_keeps_other_users_hold` |
 | AC-05 — regrese lifecycle a souběhu | rezervační služby a constrainty | `reservation/tests.py`, `reservation/tests_concurrency.py`; [C09 evidence](evidence-and-evolution/C09-Implementation-CI-Release.md) |
+
+## C12 validation evidence
+
+Uživatelská validace metodou A s jedním proxy účastníkem na commitu `85b72b9`; detail v [C12 validation execution](evidence-and-evolution/C12-Validation-Execution.md).
+
+| Požadavek / podmínka | Úloha | Výsledek |
+|---|---|---|
+| REQ-01 / OP-01 (Create Reservation), REQ-03 / OP-03 (Confirm Reservation) | A1 — zajistit sedadla přes UI | `PASS`; readback rezervace 18 je `CONFIRMED` |
+| AC-04 — návrat ruší jen vlastní hold | A2 — vrátit se k rozpracované rezervaci | Technicky splněno (rezervace 19–22 `CANCELLED`, sedadla uvolněna); uživatelská úloha `FAIL`, protože UI nemá přehled vlastních rezervací |
