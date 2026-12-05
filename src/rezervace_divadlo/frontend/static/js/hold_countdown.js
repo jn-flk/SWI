@@ -8,7 +8,13 @@
   function tick() {
     const left = Math.max(0, Math.round(remainingAtLoad - (Date.now() - loadedAt) / 1000));
     if (left === 0) {
-      window.location.replace(element.dataset.expiredUrl);
+      // On the reservation steps the hold is gone, so go back to seat selection;
+      // anywhere else just drop the timer and the resume button.
+      if (element.dataset.onExpiry === "redirect") {
+        window.location.replace(element.dataset.expiredUrl);
+      } else {
+        (element.closest(".hold-bar") || element).remove();
+      }
       return;
     }
     time.textContent = Math.ceil(left / 60);

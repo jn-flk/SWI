@@ -1,0 +1,75 @@
+@startuml
+title H2 — Zaměřený návrhový třídní diagram
+hide circle
+hide empty members
+skinparam classAttributeIconSize 0
+
+package "reservation.models" {
+  class Reservation {
+    status : Status
+    hold_until : DateTime [0..1]
+    approval_deadline : DateTime [0..1]
+  }
+  class ReservationSeat {
+    active : bool
+  }
+  class Performance {
+    start_at : DateTime
+  }
+  class Seat {
+    is_active : bool
+  }
+}
+
+class "reservation.services" as services <<module>> {
+  + create_reservation(replace_draft)
+  + current_draft()
+  + check_availability()
+  + confirm_reservation()
+  + cancel_reservation()
+  + approve_reservation()
+  + touch_reservation()
+  + release_draft_reservations()
+  + expire_reservations()
+  - _requires_approval()
+  - _check_lead_time()
+  - _expire_one()
+  - _replace_previous_drafts()
+  - _set_status()
+}
+
+class "notification.services" as nservices <<module>> {
+  + record_notification(reservation, event)
+}
+class NotificationRequest {
+  event, payload, status
+  attempts, next_attempt_at
+  claim_token, claimed_until
+}
+class "notification.dispatcher" as dispatcher <<module>> {
+  + dispatch_notifications(batch_size, sender)
+}
+interface NotificationSender <<Protocol>> {
+  + send(message : NotificationMessage)
+}
+class LoggingSender
+class HttpSender
+
+Reservation "1" *-- "1..*" ReservationSeat : allocations
+ReservationSeat "*" --> "1" Seat
+ReservationSeat "*" --> "1" Performance
+Reservation "*" --> "1" Performance
+services --> Reservation : mění stav (_set_status)
+services --> ReservationSeat : alokuje / deaktivuje
+services --> nservices : _notify, ve stejné transakci
+nservices --> NotificationRequest : vytvoří PENDING
+dispatcher --> NotificationRequest : claim / SENT / FAILED
+dispatcher --> NotificationSender : send mimo transakci
+LoggingSender ..|> NotificationSender
+HttpSender ..|> NotificationSender
+
+note bottom of services
+  Modely nemají business metody;
+  logika je ve funkcích modulu services.
+end note
+@enduml

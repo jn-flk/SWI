@@ -1,0 +1,66 @@
+@startuml
+title Vytvoření rezervace (create_reservation)
+hide footbox
+autonumber
+
+actor "Návštěvník" as V
+participant "seat_selection\n(view)" as View
+participant "SeatSelectionForm" as Form
+participant "reservation.services" as RS
+database "SQLite\n(transaction_mode = IMMEDIATE)" as DB
+participant "record_notification\n(outbox)" as NO
+
+V -> View : POST vybraná sedadla
+View -> RS : expire_reservations(performance)
+View -> Form : validovat proti volným sedadlům
+alt sedadlo už není volné
+  Form --> View : chyba formuláře
+  View --> V : výběr znovu, služba se nevolá
+else výběr platný
+  View -> RS : create_reservation(user, performance, seats,\nreplace_draft)
+  RS -> DB : _atomic_operation: BEGIN IMMEDIATE (zápisový zámek)
+  RS -> DB : zamknout nové představení a představení\nstarých DRAFT uživatele (vzestupně podle pk)
+  RS -> RS : ověřit aktéra, představení, now, sedadla
+  RS -> RS : cutoff 15 min; > 10 sedadel nebo celý sál -> 24 h
+  note right of RS
+    Chyba validace nebo času (forbidden, not_found,
+    invalid_seats, wrong_hall, inactive_seat,
+    too_late, approval_too_late): ROLLBACK,
+    nic se neuloží; view zobrazí chybu.
+    Zamčená DB -> busy.
+  end note
+  RS -> DB : prošlé DRAFT / PENDING_APPROVAL -> EXPIRED,\nalokace active = False
+  RS -> NO : event expired pro každou expiraci
+  NO -> DB : INSERT NotificationRequest
+  RS -> DB : předchozí DRAFT uživatele (BR-09)?
+  alt prošlý hold
+    RS -> DB : předchozí DRAFT -> EXPIRED, outbox expired
+  else platný hold bez replace_draft
+    RS -> DB : COMMIT (jen expirace)
+    RS --> View : ReservationError draft_exists
+    View --> V : upozornění a tlačítko\n„Zrušit předchozí výběr a pokračovat“
+  else platný hold s replace_draft
+    RS -> DB : předchozí DRAFT -> CANCELLED,\nalokace active = False (bez notifikace)
+  end
+  RS -> DB : existuje aktivní alokace vybraného sedadla?
+  alt obsazeno
+    RS -> DB : COMMIT (jen expirace)
+    RS --> View : ReservationError unavailable
+    View --> V : chyba ve formuláři
+  else volno
+    RS -> DB : INSERT Reservation (DRAFT,\nhold_until = now + 15 min)
+    RS -> DB : INSERT ReservationSeat (active) pro každé sedadlo
+    alt porušen unique_active_performance_seat
+      RS -> DB : ROLLBACK
+      RS --> View : ReservationError conflict
+    else porušen one_draft_per_owner (souběh dvou záložek)
+      RS -> DB : ROLLBACK
+      RS --> View : ReservationError draft_exists
+    else
+      RS -> DB : COMMIT
+      RS --> View : Reservation (DRAFT)
+      View --> V : přesměrování na kontaktní údaje
+    end
+  end
+end
+@enduml

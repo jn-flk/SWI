@@ -1,6 +1,6 @@
 # C09 — Implementation, CI and release
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C08 change](../intent-and-change/C08-Controlled-Change.md) · [C07 risk register](C07-Technical-Review-and-Risk-Register.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C08 change](../intent-and-change/C08-Controlled-Change.md) · [C07 risk register](C07-Technical-Review-and-Risk-Register.md) · **Status:** snapshot @ C09 (`be0b3be`)
 
 ## Before and after
 
@@ -114,7 +114,7 @@ jsou reprodukovatelné; peer review C08 zůstává jediným otevřeným hodnocen
 Dodatek z 16. 11. 2026 (C10). Výše uvedený záznam pro `06e7a87` platí
 beze změny. Po vydání přibylo 9 testů funkce Create (`create_reservation`),
 odvozených z jejího detailního návrhu v
-[C05](../architecture-and-decisions/C05-Detailed-Design.md#create-reservation--detailed-design).
+[C05](../architecture-and-decisions/Detailed-Design.md#create-reservation--detailed-design).
 Produkční kód se nezměnil; změněn je pouze `reservation/tests.py`.
 AC-01 má nově přímý test `test_new_draft_holds_seats_exactly_fifteen_minutes`.
 Ten na rozdíl od původního testu odhalí i návrat konfigurace na 5 minut.

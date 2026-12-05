@@ -1,10 +1,10 @@
 # C10 — Operations and logs
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C10 logging detail](../architecture-and-decisions/C10-Logging-Detail.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C10 logging detail](../architecture-and-decisions/Logging.md) · **Status:** snapshot @ C10 (`1a4d5df`)
 
 Ověření čtyř provozních situací na lokální instanci s testovacími daty.
 Seznam všech logovacích záznamů (L-01 až L-12) je v
-[C10 Logging Detail](../architecture-and-decisions/C10-Logging-Detail.md).
+[C10 Logging Detail](../architecture-and-decisions/Logging.md).
 
 
 ## Results

@@ -1,0 +1,26 @@
+@startuml
+title G3 — Vlastnictví přechodů stavů
+
+state DRAFT
+state PENDING_APPROVAL
+state CONFIRMED
+state REJECTED
+state CANCELLED
+state EXPIRED
+
+[*] --> DRAFT : vytvořit\nvlastník: Správa rezervací\nžadatel: Návštěvník
+DRAFT --> CONFIRMED : potvrdit, přímo\nvlastník: Správa rezervací\nžadatel: Návštěvník
+DRAFT --> PENDING_APPROVAL : potvrdit, vyžaduje schválení\nvlastník: Správa rezervací\nžadatel: Návštěvník
+DRAFT --> DRAFT : validovat držení\nvlastník: Správa rezervací\nžadatel: Návštěvník\n(deadline se nemění)
+PENDING_APPROVAL --> CONFIRMED : schválit\nvlastník: Schvalovací workflow\nžadatel: Schvalovatel (služba)
+PENDING_APPROVAL --> REJECTED : zamítnout\nvlastník: Schvalovací workflow\nžadatel: Schvalovatel (služba)
+DRAFT --> CANCELLED : návrat na výběr sedadel\nvlastník: Správa rezervací\nžadatel: Návštěvník (jen vlastní)
+DRAFT --> CANCELLED : nahrazení novým výběrem (BR-09)\nvlastník: Správa rezervací\nžadatel: Návštěvník (jen vlastní, po potvrzení)
+DRAFT --> CANCELLED : zrušit\nvlastník: Správa rezervací\nžadatel: vlastník (služba)
+PENDING_APPROVAL --> CANCELLED : zrušit\nvlastník: Správa rezervací\nžadatel: vlastník (služba)
+CONFIRMED --> CANCELLED : zrušit\nvlastník: Správa rezervací\nžadatel: vlastník (služba)
+DRAFT --> EXPIRED : lhůta držení\nvlastník: Správa rezervací\nžadatel: Plánovač expirace\nnebo líná expirace
+PENDING_APPROVAL --> EXPIRED : lhůta schválení nebo\nschválení po začátku představení\nvlastník: Správa rezervací\nžadatel: Plánovač, líná expirace\nnebo Schvalovatel
+
+note "Líná expirace: každá zapisující služba nejdřív\nexpiruje prošlá držení, se kterými pracuje.\nZrušení smí i uživatel s change_reservation." as N1
+@enduml

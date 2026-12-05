@@ -32,6 +32,12 @@ def _is_seat_conflict(error):
             or "reservationseat.performance_id, reservation_reservationseat.seat_id" in text)
 
 
+def _is_draft_conflict(error):
+    """True for the one_draft_per_owner violation (BR-09) from a parallel request."""
+    text = str(error).lower()
+    return "one_draft_per_owner" in text or "reservation_reservation.owner_id" in text
+
+
 def _atomic_operation(function):
     """Commit an expiry even when the requested operation is then rejected."""
     @wraps(function)
@@ -40,6 +46,10 @@ def _atomic_operation(function):
             with transaction.atomic():
                 result = function(*args, **kwargs)
         except IntegrityError as error:
+            if _is_draft_conflict(error):
+                raise ReservationError(
+                    "draft_exists", "Máte jinou rozpracovanou rezervaci."
+                ) from error
             if not _is_seat_conflict(error):
                 # Not the expected double-booking: a constraint that the service
                 # checks should have prevented failed, i.e. a bug or corrupt data.
@@ -228,9 +238,42 @@ def check_availability(performance_id, seat_ids=None, *, start=None, end=None, n
     return {seat.pk: seat.is_active and seat.pk not in blocked for seat in seats}
 
 
+def current_draft(actor, *, now=None):
+    """Read-only: the actor's active DRAFT, or None. BR-09 allows at most one."""
+    if actor is None or not actor.is_authenticated:
+        return None
+    return Reservation.objects.select_related("performance__play").filter(
+        owner=actor, status=Status.DRAFT, hold_until__gt=_now(now),
+    ).order_by("-created_at").first()
+
+
+def _replace_previous_drafts(actor, now, replace_draft):
+    """BR-09: expire a lapsed previous DRAFT; cancel an active one only when confirmed."""
+    drafts = Reservation.objects.select_for_update().filter(owner=actor, status=Status.DRAFT)
+    for draft in drafts:
+        if _expire_one(draft, now):
+            continue
+        if not replace_draft:
+            return ReservationError(
+                "draft_exists",
+                "Máte jinou rozpracovanou rezervaci. Potvrďte, že ji chcete zrušit.",
+            )
+        _set_status(draft, Status.CANCELLED)
+    return None
+
+
 @_atomic_operation
-def create_reservation(actor, performance_id, seat_ids, *, now=None):
+def create_reservation(actor, performance_id, seat_ids, *, replace_draft=False, now=None):
     _authorize(actor)
+    _performance(performance_id)
+    # Lock every performance that this call may write to, always in pk order:
+    # the new one and those of the actor's previous drafts (BR-09).
+    draft_performances = Reservation.objects.filter(
+        owner=actor, status=Status.DRAFT
+    ).values_list("performance_id", flat=True)
+    list(Performance.objects.select_for_update().filter(
+        pk__in={performance_id, *draft_performances}
+    ).order_by("pk"))
     performance = _performance(performance_id, lock=True)
     now = _now(now)
     seats = _seats(performance, seat_ids)
@@ -238,6 +281,9 @@ def create_reservation(actor, performance_id, seat_ids, *, now=None):
         raise ReservationError("inactive_seat", "Neaktivní sedadlo nelze rezervovat.")
     _check_lead_time(performance, now, _requires_approval(performance, seats))
     _expire_for_performance(performance, now)
+    error = _replace_previous_drafts(actor, now, replace_draft)
+    if error is not None:
+        return error
     if ReservationSeat.objects.filter(
         performance=performance, seat__in=seats, active=True
     ).exists():

@@ -1,6 +1,6 @@
 # C06 — Internal Evidence Assessment
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C07 review and risks](../evidence-and-evolution/C07-Technical-Review-and-Risk-Register.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [C07 review and risks](../evidence-and-evolution/C07-Technical-Review-and-Risk-Register.md) · **Status:** snapshot @ C06 (`326815d`)
 
 ## Assessed baseline
 
@@ -27,7 +27,7 @@
   neodkazuje na BR-08; obnova držení není plně zachycena ve specifikaci
   a diagramech. Guardy stavového diagramu se překrývají pro celý sál
   s nejvýše 10 sedadly. Evidence: `intent-and-change/C02-Operations-and-Requirements.md`, `intent-and-change/C02-Domain-Rules.md`,
-  `diagrams/c02/state.puml` a aktivity oproti
+  `diagrams/behaviour/state.puml` a aktivity oproti
   `reservation/services.py:_check_lead_time`, `_requires_approval`,
   `confirm_reservation`, `touch_reservation` a příslušným testům.
 - **F2 — C03, VERIFIED FINDING:** statická architektura (G2), sekvence Confirm (H1) a C03 evidence stále uvádějí

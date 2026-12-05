@@ -1,0 +1,38 @@
+@startuml
+title Diagram aktivit – Zrušit rezervaci
+
+|Volající (vlastník, voláním služby)|
+start
+:Zavolá cancel_reservation pro rezervaci X;
+note right
+  Aplikace pro zrušení nemá UI;
+  operace je dostupná jen voláním služby.
+end note
+|Systém|
+if (Rezervace X existuje a uživatel je vlastník\nnebo má change_reservation?) then (ne)
+  :Odmítnout;
+  stop
+endif
+if (Stav je CANCELLED?) then (ano)
+  :Vrátit stav CANCELLED –\nidempotentní úspěch (BR-03),\ni po začátku představení;
+  stop
+endif
+if (Uplynul deadline DRAFT / PENDING_APPROVAL?) then (ano)
+  :Nastavit EXPIRED, uvolnit sedadla;
+  :Zapsat outbox event expired;
+  :Odmítnout jako vypršené;
+  stop
+endif
+if (Stav ∈ {DRAFT, PENDING_APPROVAL,\nCONFIRMED}?) then (ne)
+  :Odmítnout – REJECTED / EXPIRED\nnelze zrušit;
+  stop
+endif
+if (now < start představení? (BR-03)) then (ne)
+  :Odmítnout – představení už začalo;\nstav se nemění;
+  stop
+endif
+:Nastavit stav CANCELLED, zrušit hold\nnebo lhůtu schválení (záznam se nemaže);
+:Uvolnit blokovaná sedadla;\nbez notifikace;
+:Vrátit stav CANCELLED;
+stop
+@enduml

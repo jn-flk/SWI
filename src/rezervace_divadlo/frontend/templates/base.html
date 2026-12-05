@@ -16,6 +16,7 @@
     {% block content %}{% endblock %}
   </main>
   {% include "components/footer.html" %}
+  {% if active_draft %}<script src="{% static 'js/hold_countdown.js' %}"></script>{% endif %}
   {% block extra_js %}{% endblock %}
 </body>
 </html>

@@ -1,6 +1,6 @@
 # C01 — Project Frame
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Tech stack](../architecture-and-decisions/C01-Tech-Stack-and-Key-Decisions.md) · [Engineering spike](../evidence-and-evolution/C01-Engineering-Spike.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Tech stack](../architecture-and-decisions/Tech-Stack-and-Key-Decisions.md) · [Engineering spike](../evidence-and-evolution/C01-Engineering-Spike.md) · **Status:** snapshot @ C01 (`1137bbf`)
 
 - **Resource:** sedadlo
 - **Reservation:** konkrétní představení
@@ -52,3 +52,19 @@ actually persist and retrieve a Reservation correctly from the database.
 ## Selected future pressure
 - **Category:** Q
 - **Concrete pressure:** 20× souběžných rezervací
+
+## CP1 — basic application path
+
+Přesunuto z README. Návštěvník si může rezervovat konkrétní sedadlo na
+konkrétní představení. Volání aplikační služby (bez HTTP API):
+
+- ověřit existenci představení;
+- ověřit existenci sedadla;
+- ověřit, že sedadlo patří do sálu daného představení;
+- ověřit dostupnost sedadla pro dané představení;
+- vytvořit rezervaci;
+- uložit rezervaci do databáze;
+- vrátit identifikátor rezervace.
+
+→ **Superseded:** od C02 jedna rezervace obsahuje více sedadel a začíná ve
+stavu `DRAFT`, viz [C02 Operations and requirements](C02-Operations-and-Requirements.md).

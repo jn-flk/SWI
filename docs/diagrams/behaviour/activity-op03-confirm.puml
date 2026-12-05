@@ -1,0 +1,50 @@
+@startuml
+title Diagram aktivit – Potvrdit rezervaci
+
+|Návštěvník|
+start
+:Na souhrnu požádá o potvrzení rezervace X;
+|Systém|
+if (Rezervace X existuje a uživatel je vlastník\nnebo má change_reservation?) then (ne)
+  :Odmítnout;
+  stop
+endif
+if (Uplynul deadline? (DRAFT: hold_until,\nPENDING_APPROVAL: approval_deadline)) then (ano)
+  :Nastavit EXPIRED, uvolnit sedadla;
+  :Zapsat outbox event expired;
+  :Odmítnout jako vypršené;
+  stop
+endif
+if (Stav = DRAFT?) then (ne)
+  :Odmítnout – neplatný stav;\nstav se nemění;
+  stop
+endif
+note right
+  Kontrola překryvu zde není potřeba –
+  sedadla jsou blokovaná už od DRAFT.
+end note
+if (Všechna sedadla aktivní?) then (ne)
+  :Odmítnout – neaktivní sedadlo;
+  stop
+endif
+if (Do začátku víc než 15 min\na u schválení alespoň 24 h?) then (ne)
+  :Odmítnout – časová hranice;
+  stop
+endif
+if (Počet sedadel > 10\nnebo celý sál?) then (ano)
+  :Nastavit stav PENDING_APPROVAL,\nzrušit hold_until;
+  :Nastavit lhůtu schválení now + 24 h;
+  :Zapsat outbox event approval_requested\nve stejné transakci;
+  :→ pokračuje OP-05 Schválit / zamítnout;
+else (ne)
+  :Nastavit stav CONFIRMED, zrušit hold_until;\nbez notifikace;
+endif
+:Vrátit aktuální stav rezervace;
+|Návštěvník|
+if (Úspěch?) then (ano)
+  :Stránka úspěchu: CONFIRMED,\nnebo PENDING_APPROVAL;
+else (ne)
+  :Zpráva a návrat na výběr sedadel;\nGET uvolní vlastní DRAFT;
+endif
+stop
+@enduml

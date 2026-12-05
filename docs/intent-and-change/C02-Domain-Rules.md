@@ -1,6 +1,6 @@
 # C02 — Domain rules
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [States](../intent-and-change/C02-States-and-Transitions.md) · [Operations](../intent-and-change/C02-Operations-and-Requirements.md) · [Domain model](../architecture-and-decisions/C02-Domain-Model-and-Limitations.md) · [C02 evidence](../evidence-and-evolution/C02-Specification-to-Running-App.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [States](../intent-and-change/C02-States-and-Transitions.md) · [Operations](../intent-and-change/C02-Operations-and-Requirements.md) · [Domain model](../architecture-and-decisions/Domain-Model-and-Limitations.md) · [C02 evidence](../evidence-and-evolution/C02-Specification-to-Running-App.md) · **Status:** snapshot @ C02 (`6ebfcc1`)
 
 Změna C02 rozšiřuje rezervaci o výběr více sedadel, schvalování hromadných
 rezervací a automatické vypršení pevných držení nebo dlouho čekajících stavů.
@@ -60,6 +60,10 @@ Při návratu na výběr sedadel se aktivní nedokončené `DRAFT` rezervace
 aktuálního uživatele pro dané představení zruší a jejich sedadla se ihned
 uvolní. Držení ostatních uživatelů se nemění. Po uplynutí `hold_until`
 aktivní držení přejde do `EXPIRED`.
+
+→ **Superseded:** od C12 se odpočet zobrazuje na všech stránkách, dokud má
+uživatel aktivní `DRAFT`, a uživatel smí mít nejvýše jednu `DRAFT` (BR-09);
+viz [C12 resume draft change](C12-Resume-Draft-Change.md).
 
 ### BR-08 — Bulk approval lead time
 Hromadná rezervace musí být vytvořena s dostatečným předstihem před začátkem

@@ -207,3 +207,93 @@ class RegistrationTests(TestCase):
     def test_external_next_is_ignored(self):
         response = self.register(next="https://example.com/")
         self.assertRedirects(response, reverse("play_list"))
+
+
+class ResumeDraftFrontendTests(ReservationFixture, TestCase):
+    """Navbar resume button, replacement notice and release message (AC-10 to AC-12)."""
+
+    def setUp(self):
+        super().setUp()
+        self.client.force_login(self.user)
+        self.later_performance = Performance.objects.create(
+            hall=self.hall, play=self.play, start_at=self.now + timedelta(days=5)
+        )
+        self.later_seats_url = reverse("seat_selection", args=[self.later_performance.pk])
+
+    def draft(self):
+        return create_reservation(self.user, self.performance.pk, [self.seats[0].pk])
+
+    def test_navbar_shows_timer_and_resume_button_on_other_pages(self):
+        draft = self.draft()
+        form_url = reverse("reservation_form", args=[draft.pk])
+        for url in (reverse("play_list"), reverse("play_detail", args=[self.play.pk])):
+            response = self.client.get(url)
+            self.assertContains(response, f'data-hold-until="{int(draft.hold_until.timestamp())}"')
+            self.assertContains(response, 'data-on-expiry="hide"')
+            self.assertContains(response, f'href="{form_url}"')
+            self.assertContains(response, "Zpět k rezervaci")
+            self.assertContains(response, "js/hold_countdown.js")
+
+    def test_reservation_steps_show_timer_without_resume_button(self):
+        draft = self.draft()
+        for name in ("reservation_form", "reservation_summary"):
+            response = self.client.get(reverse(name, args=[draft.pk]))
+            self.assertContains(response, 'data-on-expiry="redirect"')
+            self.assertNotContains(response, "Zpět k rezervaci")
+
+    def test_navbar_is_empty_without_active_draft(self):
+        response = self.client.get(reverse("play_list"))
+        self.assertNotContains(response, "Zpět k rezervaci")
+        self.assertNotContains(response, "data-hold-until")
+        self.assertNotContains(response, "js/hold_countdown.js")
+
+    def test_resume_button_leads_back_to_the_draft(self):
+        draft = self.draft()
+        response = self.client.get(reverse("reservation_form", args=[draft.pk]))
+        self.assertEqual(response.status_code, 200)
+        draft.refresh_from_db()
+        self.assertEqual(draft.status, Reservation.Status.DRAFT)
+
+    def test_other_performance_shows_replacement_notice_and_keeps_draft(self):
+        draft = self.draft()
+        response = self.client.get(self.later_seats_url)
+        self.assertContains(response, "Máte rozpracovanou rezervaci na")
+        self.assertContains(response, 'name="replace_draft" value="1"')
+        self.assertContains(response, "Zrušit předchozí výběr a pokračovat")
+        self.assertContains(response, "Zpět k rezervaci")
+        draft.refresh_from_db()
+        self.assertEqual(draft.status, Reservation.Status.DRAFT)
+
+    def test_confirmed_replacement_cancels_previous_draft(self):
+        draft = self.draft()
+        response = self.client.post(
+            self.later_seats_url, {"seats": [self.seats[3].pk], "replace_draft": "1"}
+        )
+        new = Reservation.objects.get(performance=self.later_performance)
+        self.assertRedirects(response, reverse("reservation_form", args=[new.pk]))
+        draft.refresh_from_db()
+        self.assertEqual(draft.status, Reservation.Status.CANCELLED)
+
+    def test_draft_created_in_another_tab_asks_for_confirmation(self):
+        draft = self.draft()
+        response = self.client.post(self.later_seats_url, {"seats": [self.seats[3].pk]})
+        self.assertEqual(response.status_code, 200)
+        self.assertFormError(
+            response.context["form"], None,
+            "Máte jinou rozpracovanou rezervaci. Potvrďte, že ji chcete zrušit.",
+        )
+        self.assertContains(response, 'name="replace_draft" value="1"')
+        draft.refresh_from_db()
+        self.assertEqual(draft.status, Reservation.Status.DRAFT)
+
+    def test_returning_to_same_performance_reports_released_selection(self):
+        self.draft()
+        response = self.client.get(reverse("seat_selection", args=[self.performance.pk]))
+        self.assertContains(response, "Předchozí nepotvrzený výběr byl uvolněn.")
+        self.assertNotContains(response, "Máte rozpracovanou rezervaci na")
+        self.assertNotContains(response, "Zpět k rezervaci")
+
+    def test_plain_seat_selection_has_no_release_message(self):
+        response = self.client.get(reverse("seat_selection", args=[self.performance.pk]))
+        self.assertNotContains(response, "Předchozí nepotvrzený výběr byl uvolněn.")
+        self.assertContains(response, ">Pokračovat</button>")

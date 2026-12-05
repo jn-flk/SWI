@@ -1,12 +1,12 @@
 # C02 — Evidence: specification → running application
 
-← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Domain rules](../intent-and-change/C02-Domain-Rules.md) · [States](../intent-and-change/C02-States-and-Transitions.md) · [Operations](../intent-and-change/C02-Operations-and-Requirements.md) · [Domain model](../architecture-and-decisions/C02-Domain-Model-and-Limitations.md)
+← [Navigator](../NAVIGATOR.md) · [Traceability](../TRACEABILITY.md) · Related: [Domain rules](../intent-and-change/C02-Domain-Rules.md) · [States](../intent-and-change/C02-States-and-Transitions.md) · [Operations](../intent-and-change/C02-Operations-and-Requirements.md) · [Domain model](../architecture-and-decisions/Domain-Model-and-Limitations.md) · **Status:** snapshot @ C02 (`6ebfcc1`)
 
 ## Accepted baseline
 
 Výchozí specifikací je baseline v0.2 se schvalováním, popsaná v
 [C02-Operations-and-Requirements.md](../intent-and-change/C02-Operations-and-Requirements.md), [C02-States-and-Transitions.md](../intent-and-change/C02-States-and-Transitions.md), [C02-Domain-Rules.md](../intent-and-change/C02-Domain-Rules.md)
-a diagramech v `diagrams/c02/`. Pro implementaci byly uživatelem přijaty
+a diagramech v `diagrams/behaviour/`. Pro implementaci byly uživatelem přijaty
 následující podmínky:
 
 - Jedna rezervace obsahuje jedno nebo více sedadel pro konkrétní představení.
@@ -108,7 +108,7 @@ způsob volání aplikace; business operace se nadále provádějí přes služb
 - Doplnit diagram aktivity OP-02 a časové podmínky v diagramech;
   explicitní schválení baseline v0.1/v0.2 týmem není doloženo.
   *(Stav C08: diagram OP-02 doplněn —
-  [activity-op02-availability.puml](../diagrams/c02/activity-op02-availability.puml);
+  [activity-op02-availability.puml](../diagrams/behaviour/activity-op02-availability.puml);
   časové podmínky doplněny při vypořádání nálezu F1 z C06.)*
 - Aktuální jednoduché testy neověřují paralelní zápisy, výkon při
   20 souběžných požadavcích ani zachování dat při migraci existující databáze.
