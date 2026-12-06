@@ -10,7 +10,7 @@ vazby požadavků a pravidel na kód a testy jsou v [docs/TRACEABILITY.md](docs/
 - **Team / exercise group:** HAH / C/04
 - **Members (name, student ID):** Jan Cigánek (CIG0041), Adam Štencl (STE0560) a Jan Filak (FIL0196)
 - **Repository URL:** <https://github.com/jn-flk/SWI>
-- **Final submitted commit/tag:** doplnit
+- **Final submitted commit/tag:** a72ed72a9c72333adbe59629b639c84e3bd41650
 - **Build, run, test instructions:** [README.md](README.md), sekce „Instalace a spuštění“; stejný postup v CI [.github/workflows/ci.yml](.github/workflows/ci.yml); čistý checkout v [docs/evidence-and-evolution/C09-Implementation-CI-Release.md](docs/evidence-and-evolution/C09-Implementation-CI-Release.md), sekce „Clean checkout“.
 - **Test data/configuration instructions:** `python src/rezervace_divadlo/manage.py seed_demo` vytvoří sál, sedadla, hry Hamlet a Lakomec a účet `demo` / `demo` ([README.md](README.md), „Instalace a spuštění“). Testy si vytvářejí vlastní izolovanou SQLite databázi. Limity politiky (`RESERVATION_*`, `NOTIFICATION_*`) jsou v [src/rezervace_divadlo/backend/config/settings.py](src/rezervace_divadlo/backend/config/settings.py). `SECRET_KEY` v nastavení je vývojový klíč (`django-insecure-…`) a `DEBUG = True`; nejde o produkční tajemství.
 
