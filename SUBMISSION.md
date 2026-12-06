@@ -8,7 +8,7 @@ vazby požadavků a pravidel na kód a testy jsou v [docs/TRACEABILITY.md](docs/
 
 - **Project / reservation domain:** Rezervace divadlo — rezervace sedadel na konkrétní představení v divadelním sále (Django webová aplikace).
 - **Team / exercise group:** HAH / C/04
-- **Members (name, student ID):** Jan Cigánek (CIG0041), Adam Štencl a Jan Filak
+- **Members (name, student ID):** Jan Cigánek (CIG0041), Adam Štencl (STE0560) a Jan Filak
 - **Repository URL:** <https://github.com/jn-flk/SWI>
 - **Final submitted commit/tag:** doplnit
 - **Build, run, test instructions:** [README.md](README.md), sekce „Instalace a spuštění“; stejný postup v CI [.github/workflows/ci.yml](.github/workflows/ci.yml); čistý checkout v [docs/evidence-and-evolution/C09-Implementation-CI-Release.md](docs/evidence-and-evolution/C09-Implementation-CI-Release.md), sekce „Clean checkout“.
